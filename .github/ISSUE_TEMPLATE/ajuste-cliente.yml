@@ -1,0 +1,31 @@
+name: Ajuste de cliente
+description: Alteração ou suporte pedido pelo cliente
+title: "[Ajuste] "
+labels: ["ajuste-cliente"]
+body:
+  - type: textarea
+    id: pedido
+    attributes:
+      label: O que foi pedido?
+      description: Não inclua dados pessoais do cliente.
+    validations:
+      required: true
+  - type: dropdown
+    id: cobertura
+    attributes:
+      label: Está coberto pelo suporte?
+      options:
+        - "Sim"
+        - "Não"
+        - "A avaliar"
+    validations:
+      required: true
+  - type: input
+    id: prazo
+    attributes:
+      label: Prazo combinado
+  - type: textarea
+    id: aceite
+    attributes:
+      label: Quando está pronto?
+      placeholder: "- [ ] ..."

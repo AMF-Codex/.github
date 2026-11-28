@@ -1,0 +1,32 @@
+name: Bug
+description: Algo não está funcionando
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Não inclua senhas nem dados pessoais.
+  - type: textarea
+    id: descricao
+    attributes:
+      label: O que aconteceu?
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como reproduzir
+      placeholder: "1. Abrir a página\n2. Clicar em..."
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que era esperado?
+    validations:
+      required: true
+  - type: input
+    id: ambiente
+    attributes:
+      label: Dispositivo e navegador
+      placeholder: Android, Chrome
