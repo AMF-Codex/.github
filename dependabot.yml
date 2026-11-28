@@ -1,0 +1,28 @@
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/backend"
+    target-branch: "DEV"
+    schedule:
+      interval: "weekly"
+    # Dependabot sobe as faixas do requirements.txt; depois de aceitar a PR,
+    # regenere requirements.lock com o comando do cabeçalho do requirements.txt.
+    open-pull-requests-limit: 5
+    labels: ["dependencies", "backend"]
+    groups:
+      backend-minor-patch:
+        update-types: ["minor", "patch"]
+      # Majors ficam de fora do grupo de propósito — vêm em PR separada,
+      # porque merecem revisão manual (podem quebrar comportamento).
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "DEV"
+    schedule:
+      interval: "monthly"
+    labels: ["dependencies", "ci"]
+    groups:
+      github-actions:
+        update-types: ["minor", "patch", "major"]
+        # Actions costumam ser mais seguras de agrupar até em majors —
+        # são bumps de infraestrutura de CI, não de runtime da aplicação.
